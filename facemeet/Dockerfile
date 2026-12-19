@@ -8,5 +8,5 @@ RUN python -c "from insightface.app import FaceAnalysis; FaceAnalysis(name='buff
 COPY app app
 ENV FACEMEET_DATA=/data FACEMEET_COOKIE_SECURE=1
 VOLUME /data
-EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+EXPOSE 10000
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers"]
