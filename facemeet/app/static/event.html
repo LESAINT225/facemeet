@@ -1,0 +1,49 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retrouvez vos photos — FaceMeet</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="top"><a class="logo" href="/">Face<span>Meet</span></a></header>
+<div class="wrap" style="max-width:820px">
+ <div id="loading" class="muted">Chargement…</div>
+ <div id="notfound" class="card hide"><h2>Événement introuvable</h2><p class="muted">Ce lien est invalide ou l'événement a expiré (les photos sont supprimées automatiquement).</p></div>
+
+ <section id="step1" class="hide">
+  <h1 id="title"></h1><p class="muted" id="subtitle"></p>
+
+  <div class="card" id="codeBox"><label for="code">Code d'accès de l'événement</label><input id="code" type="text" autocomplete="off" placeholder="Fourni par l'organisateur"></div>
+
+  <div class="card">
+   <h3>1 · Votre selfie</h3>
+   <p class="muted">Visage de face, bien éclairé, sans lunettes de soleil, vous seul(e) dans le cadre. Ajouter 2–3 selfies (angles différents) améliore les résultats.</p>
+   <div class="cam hide" id="camBox"><video id="video" playsinline muted></video><div class="oval"></div></div>
+   <div class="selfies" id="selfies"></div>
+   <div class="row" style="justify-content:center">
+    <button id="camBtn" class="ghost">📷 Ouvrir la caméra</button>
+    <button id="snapBtn" class="hide">Prendre la photo</button>
+    <button id="fileBtn" class="ghost">🖼 Choisir une image</button>
+    <input type="file" id="file" accept="image/*" capture="user" class="hide">
+   </div>
+   <canvas id="canvas" class="hide"></canvas>
+  </div>
+
+  <div class="card consent">
+   <label><input type="checkbox" id="consent"><span><b>Je consens</b> à ce que mon visage soit analysé pour retrouver mes photos de cet événement.</span></label>
+   <details><summary>Que deviennent mes données ?</summary>
+    <p>Votre selfie est analysé en mémoire pour calculer une empreinte faciale temporaire, puis supprimé : il n'est jamais écrit sur disque ni conservé. L'empreinte n'est utilisée que pour cette recherche et n'est pas stockée. Les photos de l'événement, et les empreintes des visages qu'elles contiennent, sont supprimées automatiquement à l'expiration de l'événement. Vous pouvez signaler toute photo pour qu'elle soit retirée immédiatement des recherches. Responsable du traitement : le photographe/organisateur de l'événement.</p></details>
+  </div>
+
+  <div id="error" class="msg err hide"></div>
+  <button id="searchBtn" style="width:100%;font-size:18px;padding:14px" disabled>Trouver mes photos</button>
+ </section>
+
+ <section id="step2" class="hide">
+  <div class="row"><h2 id="resTitle" style="margin:0"></h2><span class="sp"></span><button class="ghost small" id="again">← Nouvelle recherche</button></div>
+  <p class="muted" id="resHint"></p>
+  <div class="row" id="resBar" style="position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5">
+   <button class="ghost small" id="selAll">Tout sélectionner</button>
+   <span class="muted" id="selCount"></span><span class="sp"></span>
+   <button id="dlBtn" disabled>⬇ Télécharger (ZIP)</button>
+  </div>
+  <div class="photos" id="results"></div>
+ </section>
+ <form id="zipForm" method="post" class="hide"><input name="t"><input name="ids"></form>
+</div>
+<script src="/static/event.js"></script></body></html>
